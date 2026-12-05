@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Góc nhỏ của MinTou – Góc học tập & tài liệu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<style>
+:root{--pink:#FFB7C5;--blue:#A2D2FF;--mint:#B5EAD7;--cream:#FFF8E7;--white:#FFFFFF;--text:#4a4a68;--pink-d:#f08aa0;--blue-d:#6fb0ee;--mint-d:#7fcfb0;--shadow:0 8px 24px rgba(162,210,255,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito','Quicksand',sans-serif;background:#fff;color:var(--text);line-height:1.6;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;border:none}
+input,select,textarea{font-family:inherit;font-size:1rem}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:3px dashed var(--pink)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+.brand{font-family:'Quicksand';font-weight:700;font-size:1.25rem;color:var(--pink-d);display:flex;align-items:center;gap:8px}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.btn{padding:10px 20px;border-radius:999px;font-weight:800;font-size:.95rem;transition:.2s;box-shadow:0 4px 0 rgba(0,0,0,.08);display:inline-block}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.btn-pink{background:var(--pink);color:#fff}
+.btn-blue{background:var(--blue);color:#27506f}
+.btn-mint{background:var(--mint);color:#2c6b55}
+.btn-cream{background:var(--cream);color:#8a6d2b;border:2px solid #f3e2b3}
+.btn-red{background:#ffd6dc;color:#b3263f}
+.btn.locked{opacity:.55}
+.user-chip{background:var(--cream);padding:6px 14px;border-radius:999px;font-weight:700;font-size:.9rem}
+.adminbar{position:sticky;top:67px;z-index:45;background:#fff3b8;border-bottom:3px dashed #f0c94a;padding:8px 0}
+.adminbar .wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.adminbar b{color:#8a6d2b}
+.hero{position:relative;background:linear-gradient(180deg,#e8f4ff 0%,#fff 100%);overflow:hidden}
+.cover{position:relative;height:230px;background:linear-gradient(135deg,var(--blue),var(--pink)) center/cover no-repeat;border-radius:0 0 40px 40px}
+.cam{position:absolute;width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.2);font-size:1.15rem;display:flex;align-items:center;justify-content:center;transition:.2s}
+.cam:hover{transform:scale(1.12)}
+.cover .cam{right:16px;bottom:16px}
+.deco{position:absolute;pointer-events:none;user-select:none;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(4deg)}}
+.profile{position:relative;margin-top:-70px;display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap;padding-bottom:10px}
+.avatar-box{position:relative;width:140px;height:140px;flex:none}
+.avatar{width:140px;height:140px;border-radius:50%;border:6px solid #fff;background:var(--cream) center/cover no-repeat;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;font-size:3.6rem}
+.avatar-box .cam{right:0;bottom:4px;width:38px;height:38px}
+.intro{flex:1;min-width:260px;padding-top:80px}
+.eyebrow{display:inline-block;background:var(--mint);color:#2c6b55;font-weight:900;letter-spacing:.12em;font-size:.78rem;padding:5px 14px;border-radius:999px}
+.intro h1{font-family:'Quicksand';font-size:clamp(1.9rem,5vw,2.9rem);color:var(--pink-d);line-height:1.2;margin:8px 0}
+.intro p{max-width:720px;font-size:1.05rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 8px}
+.stat{border-radius:28px;padding:20px 22px;display:flex;align-items:center;gap:16px;text-align:left;box-shadow:var(--shadow);transition:.2s;border:3px solid #fff}
+.stat:hover{transform:translateY(-4px) rotate(-.5deg)}
+.stat .ic{font-size:2.4rem}
+.stat b{display:block;font-size:2.1rem;font-family:'Quicksand';line-height:1}
+.stat span{font-weight:700}
+.stat.s1{background:var(--pink);color:#7a2c40}
+.stat.s2{background:var(--blue);color:#1f4a6b}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:18px 2px 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:12px 22px;border-radius:999px;background:var(--cream);color:#8a6d2b;font-weight:800;font-size:1rem;border:2px solid #f3e2b3;transition:.2s}
+.tab:hover{transform:translateY(-2px)}
+.tab.active{background:var(--pink);color:#fff;border-color:var(--pink);box-shadow:0 5px 0 var(--pink-d)}
+.panel{display:none;padding:12px 0 50px;animation:pop .35s}
+.panel.active{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.panel-head h2,.sub-h{font-family:'Quicksand';color:var(--blue-d);font-size:1.6rem}
+.sub-h{margin:34px 0 10px}
+.filters{background:var(--cream);border-radius:24px;padding:14px 18px;margin:10px 0 18px;border:2px dashed #f3e2b3}
+.filters .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.filters .lbl{font-weight:900;color:#8a6d2b;margin-right:4px}
+.chip{padding:6px 14px;border-radius:999px;background:#fff;border:2px solid var(--blue);color:#27506f;font-weight:700;font-size:.88rem;transition:.15s}
+.chip.on{background:var(--blue)}
+.chip.f.on{background:var(--mint);border-color:var(--mint-d)}
+.q{flex:1;min-width:180px;padding:8px 14px;border-radius:999px;border:2px solid var(--pink);outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:20px}
+.card{background:#fff;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:3px solid #eef6ff;display:flex;flex-direction:column;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:var(--pink)}
+.thumb{height:130px;display:flex;align-items:center;justify-content:center;font-size:3.4rem;background-size:cover;background-position:center;position:relative}
+.thumb .play{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#e0556f}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-family:'Quicksand';font-size:1.15rem;line-height:1.3;color:#3d3d5c}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.75rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--mint);color:#2c6b55}
+.tag.p{background:var(--pink);color:#7a2c40}
+.tag.b{background:var(--blue);color:#1f4a6b}
+.card p.desc{font-size:.92rem;flex:1}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.card-actions .btn{padding:8px 14px;font-size:.85rem;text-decoration:none}
+.empty{text-align:center;padding:30px;background:var(--cream);border-radius:26px;font-weight:700;grid-column:1/-1}
+details.subj{background:#fff;border:3px solid var(--blue);border-radius:22px;margin-bottom:12px;overflow:hidden}
+details.subj[open]{border-color:var(--pink)}
+details.subj summary{cursor:pointer;padding:14px 18px;font-weight:900;font-family:'Quicksand';font-size:1.1rem;background:var(--cream);display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.refs{padding:10px 18px 16px;display:grid;gap:10px}
+.ref{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;background:#f6fbff;border-radius:16px;padding:10px 14px;flex-wrap:wrap}
+.ref a{font-weight:800;color:#2b7bc4;word-break:break-word}
+.ref small{display:block;color:#7a7a96}
+.ref .btn{padding:5px 12px;font-size:.8rem}
+.modal{position:fixed;inset:0;background:rgba(80,70,110,.45);display:none;align-items:center;justify-content:center;z-index:100;padding:14px}
+.modal.open{display:flex}
+.box{background:#fff;border-radius:30px;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:26px;border:4px solid var(--pink);position:relative;animation:pop .25s}
+.box.wide{max-width:820px}
+.box h2{font-family:'Quicksand';color:var(--pink-d);margin-bottom:12px;padding-right:36px}
+.close{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--cream);font-size:1.1rem;font-weight:900}
+.field{margin-bottom:12px}
+.field label{display:block;font-weight:800;margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;padding:11px 14px;border-radius:16px;border:2px solid var(--blue);outline:none;background:#fcfeff}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pink)}
+.field textarea.big{min-height:240px;resize:vertical}
+.hint{font-size:.82rem;color:#8a8aa6}
+.reader{background:var(--cream);border-radius:20px;padding:18px;margin:12px 0;white-space:pre-wrap;word-break:break-word;max-height:48vh;overflow:auto}
+.embed{position:relative;padding-top:56.25%;border-radius:20px;overflow:hidden;background:#000;margin:10px 0}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.auth-tabs{display:flex;gap:8px;margin-bottom:12px}
+.msg{font-weight:700;margin:6px 0;min-height:1.3em}
+.msg.err{color:#d6405f}.msg.ok{color:#2c8a62}
+.game-full{position:fixed;inset:0;background:#000;z-index:200;display:none;flex-direction:column}
+.game-full.open{display:flex}
+.game-full .bar{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:8px 14px;background:var(--pink);color:#fff;font-weight:800}
+.game-full iframe{flex:1;border:0;width:100%;background:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#4a4a68;color:#fff;padding:12px 22px;border-radius:999px;font-weight:700;z-index:300;transition:.3s;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+footer{background:var(--cream);text-align:center;padding:26px 14px;font-weight:700;border-top:3px dashed var(--mint);color:#8a6d2b}
+footer .adm{margin-top:12px;background:transparent;color:#a98c4a;font-weight:800;border:2px dashed #e6cf94;padding:8px 18px;border-radius:999px}
+.hidden{display:none!important}
+@media(max-width:640px){
+ .cover{height:170px}
+ .profile{flex-direction:column;align-items:center;text-align:center;margin-top:-60px}
+ .intro{padding-top:0}
+ .stats{gap:10px}
+ .stat{padding:14px;flex-direction:column;text-align:center;gap:4px}
+ .stat b{font-size:1.7rem}
+ .brand span.t{display:none}
+ .box{padding:20px}
+ .grid{grid-template-columns:1fr}
+ .adminbar{top:67px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+ <div class="wrap">
+  <div class="brand">🌸 <span class="t">Góc nhỏ của MinTou</span></div>
+  <div class="top-actions">
+   <span class="user-chip hidden" id="userChip"></span>
+   <button class="btn btn-blue" id="authBtn">Đăng nhập / Đăng ký</button>
+  </div>
+ </div>
+</header>
+
+<div class="adminbar hidden" id="adminBar"><div class="wrap">
+ <b>🛠 Chế độ quản lý:</b>
+ <button class="btn btn-mint" id="addBtn">＋ Thêm Giáo Án / Tài Liệu</button>
+ <button class="btn btn-blue" id="addSubjBtn">＋ Thêm môn học</button>
+ <button class="btn btn-pink" id="addRefBtn">＋ Thêm tài liệu tham khảo</button>
+ <button class="btn btn-cream" id="adminOut">Thoát quản lý</button>
+</div></div>
+
+<section class="hero">
+ <div class="deco" style="left:4%;top:18px;font-size:2.6rem">☀️</div>
+ <div class="deco" style="left:30%;top:60px;font-size:2.4rem;animation-delay:1s">☁️</div>
+ <div class="deco" style="right:8%;top:22px;font-size:2.6rem;animation-delay:2s">☁️</div>
+ <div class="deco" style="right:26%;top:110px;font-size:1.8rem;animation-delay:.5s">⭐</div>
+ <div class="cover" id="cover">
+  <button class="cam" id="coverCam" title="Đổi ảnh bìa" aria-label="Đổi ảnh bìa">📷</button>
+  <input type="file" id="coverFile" accept="image/*" hidden>
+ </div>
+ <div class="wrap">
+  <div class="profile">
+   <div class="avatar-box">
+    <div class="avatar" id="avatar">🧸</div>
+    <button class="cam" id="avatarCam" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện">📷</button>
+    <input type="file" id="avatarFile" accept="image/*" hidden>
+   </div>
+   <div class="intro">
+    <span class="eyebrow">GÓC HỌC TẬP & TÀI LIỆU</span>
+    <h1>Góc nhỏ của MinTou 🌼</h1>
+    <p>Xin chào! Mình là MinTou - Sinh viên ngành Sư phạm Mầm non, Trường Đại học Đồng Tháp (DThU). Nơi lưu giữ giáo án, tài liệu học phần và hành trang gieo mầm yêu thương.</p>
+   </div>
+  </div>
+  <div class="stats">
+   <button class="stat s1" data-go="giaoan"><span class="ic">📒</span><div><b id="cntGA">0</b><span>Giáo án Mầm non</span></div></button>
+   <button class="stat s2" data-go="tailieu"><span class="ic">📚</span><div><b id="cntTL">0</b><span>Tài liệu Học phần</span></div></button>
+  </div>
+ </div>
+</section>
+
+<main class="wrap">
+ <nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="giaoan">📒 Giáo án Mầm non</button>
+  <button class="tab" data-tab="tailieu">📚 Tài liệu Môn học</button>
+  <button class="tab" data-tab="video">🎬 Video Học phần</button>
+  <button class="tab" data-tab="trochoi">🎮 Thư viện Trò chơi</button>
+ </nav>
+
+ <section class="panel active" id="p-giaoan">
+  <div class="panel-head"><h2>🌈 Giáo án Mầm non</h2></div>
+  <div class="filters">
+   <div class="row"><input class="q" type="search" placeholder="🔍 Tìm theo từ khóa..."><button class="chip reset" type="button">↺ Xóa bộ lọc</button></div>
+   <div class="row"><span class="lbl">Độ tuổi:</span><span id="fAge"></span></div>
+   <div class="row"><span class="lbl">Lĩnh vực:</span><span id="fField"></span></div>
+  </div>
+  <div class="grid" id="g-giaoan"></div>
+ </section>
+
+ <section class="panel" id="p-tailieu">
+  <div class="panel-head"><h2>📖 Tài liệu Môn học</h2></div>
+  <div class="filters">
+   <div class="row"><input class="q" type="search" placeholder="🔍 Tìm tài liệu..."><button class="chip reset" type="button">↺ Xóa bộ lọc</button></div>
+   <div class="row"><span class="lbl">Môn học:</span><span id="fSubj"></span></div>
+  </div>
+  <div class="grid" id="g-tailieu"></div>
+  <h2 class="sub-h">🔗 Tài liệu tham khảo theo môn học</h2>
+  <p class="hint" style="margin-bottom:10px">Bấm vào từng môn để xem các tài liệu và đường liên kết tham khảo. Bộ lọc môn học ở trên cũng áp dụng cho phần này.</p>
+  <div id="refs"></div>
+ </section>
+
+ <section class="panel" id="p-video">
+  <div class="panel-head"><h2>🎥 Video Học phần (YouTube)</h2></div>
+  <div class="filters">
+   <div class="row"><input class="q" type="search" placeholder="🔍 Tìm video..."><button class="chip reset" type="button">↺ Xóa bộ lọc</button></div>
+   <div class="row"><span class="lbl">Môn học:</span><span id="fVSubj"></span></div>
+  </div>
+  <div class="grid" id="g-video"></div>
+ </section>
+
+ <section class="panel" id="p-trochoi">
+  <div class="panel-head"><h2>🎲 Thư viện Trò chơi Mầm non</h2></div>
+  <div class="filters">
+   <div class="row"><input class="q" type="search" placeholder="🔍 Tìm trò chơi..."><button class="chip reset" type="button">↺ Xóa bộ lọc</button></div>
+   <div class="row"><span class="lbl">Độ tuổi:</span><span id="fTAge"></span></div>
+  </div>
+  <div class="grid" id="g-trochoi"></div>
+ </section>
+</main>
+
+<footer>
+ 🌻 Gieo mầm yêu thương – Góc nhỏ của MinTou · Sinh viên SPMN, ĐH Đồng Tháp 🌻<br>
+ <button class="adm" id="adminOpen">🔧 Dành cho người quản lý</button>
+</footer>
+
+<!-- Modal: Thêm / Sửa -->
+<div class="modal" id="mAdd"><div class="box wide">
+ <button class="close" data-close>✕</button>
+ <h2 id="addHead">✏️ Thêm bài mới</h2>
+ <form id="addForm">
+  <div class="field"><label>Phân loại</label>
+   <select id="aType">
+    <option value="giaoan">Giáo án (giaoan)</option>
+    <option value="tailieu">Tài liệu (tailieu)</option>
+    <option value="video">Video (video)</option>
+    <option value="trochoi">Trò chơi (trochoi)</option>
+    <option value="monhoc">Môn học mới (monhoc)</option>
+    <option value="thamkhao">Tài liệu tham khảo / liên kết (thamkhao)</option>
+   </select></div>
+  <div class="field"><label id="lTitle">Tiêu đề</label><input id="aTitle" required placeholder="Ví dụ: Bé làm quen với số 1, 2, 3"></div>
+  <div class="field" id="wAge"><label>Độ tuổi</label><select id="aAge"></select></div>
+  <div class="field" id="wField"><label>Lĩnh vực phát triển</label><select id="aField"></select></div>
+  <div class="field" id="wSubj"><label>Môn học</label><select id="aSubj"></select></div>
+  <div class="field"><label id="lDesc">Mô tả ngắn</label><input id="aDesc" placeholder="Mô tả ngắn gọn nội dung"></div>
+  <div class="field" id="wFile"><label>📎 Tải file Word lên (.docx, .doc, .txt, .html)</label>
+   <input type="file" id="aFile" accept=".docx,.doc,.txt,.html,.htm">
+   <div class="hint">Nội dung file sẽ được đọc và đưa vào khung soạn thảo bên dưới để bạn chỉnh sửa. File .doc nhị phân cũ (Word 97-2003) cần được lưu lại thành .docx.</div>
+   <div class="msg" id="fileMsg"></div></div>
+  <div class="field" id="wContent"><label>Nội dung (dán trực tiếp từ Word / Google Docs)</label>
+   <textarea class="big" id="aContent" placeholder="Dán văn bản giáo án / tài liệu vào đây..."></textarea></div>
+  <div class="field" id="wUrl"><label id="lUrl">Đường link</label><input id="aUrl" type="url" placeholder="https://..."><div class="hint" id="hUrl"></div></div>
+  <div class="msg" id="addMsg"></div>
+  <button class="btn btn-pink" type="submit">💾 Lưu</button>
+ </form>
+</div></div>
+
+<!-- Modal: Chi tiết -->
+<div class="modal" id="mView"><div class="box wide">
+ <button class="close" data-close>✕</button>
+ <h2 id="vTitle"></h2>
+ <div class="tags" id="vTags"></div>
+ <p id="vDesc" style="margin-top:8px"></p>
+ <div id="vBody"></div>
+ <div class="card-actions" id="vActions"></div>
+</div></div>
+
+<!-- Modal: Đăng nhập -->
+<div class="modal" id="mAuth"><div class="box">
+ <button class="close" data-close>✕</button>
+ <h2>🔐 Tài khoản</h2>
+ <div class="auth-tabs">
+  <button class="btn btn-blue" id="tLogin" type="button">Đăng nhập</button>
+  <button class="btn btn-cream" id="tReg" type="button">Đăng ký</button>
+ </div>
+ <form id="authForm">
+  <div class="field hidden" id="wName"><label>Tên hiển thị</label><input id="uName" placeholder="Tên của bạn"></div>
+  <div class="field"><label>Tên đăng nhập</label><input id="uUser" required autocomplete="username"></div>
+  <div class="field"><label>Mật khẩu</label><input id="uPass" type="password" required minlength="4" autocomplete="current-password"></div>
+  <div class="msg" id="authMsg"></div>
+  <button class="btn btn-pink" type="submit" id="authSubmit">Đăng nhập</button>
+ </form>
+</div></div>
+
+<!-- Modal: Quản lý -->
+<div class="modal" id="mAdmin"><div class="box" style="max-width:420px">
+ <button class="close" data-close>✕</button>
+ <h2>🛠 Đăng nhập quản lý</h2>
+ <form id="adminForm">
+  <div class="field"><label>Mật khẩu quản lý</label><input id="adminPass" type="password" required autocomplete="off"></div>
+  <div class="msg" id="adminMsg"></div>
+  <button class="btn btn-pink" type="submit">Vào chế độ chỉnh sửa</button>
+ </form>
+</div></div>
+
+<div class="game-full" id="gameFull">
+ <div class="bar"><span id="gTitle">Trò chơi</span>
+  <span><button class="btn btn-cream" id="gNew">↗ Mở tab mới</button> <button class="btn btn-blue" id="gClose">✕ Đóng</button></span></div>
+ <iframe id="gFrame" allow="fullscreen; autoplay" allowfullscreen></iframe>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SCRIPT_URL = "DÁN_LINK_APPS_SCRIPT_CỦA_BẠN_VÀO_ĐÂY";
+const ADMIN_PASSWORD = "1234";
+
+const AGES = ["Nhà trẻ 3-36 tháng","Mẫu giáo bé 3-4 tuổi","Mẫu giáo nhỡ 4-5 tuổi","Mẫu giáo lớn 5-6 tuổi"];
+const FIELDS = ["Thể chất","Nhận thức","Ngôn ngữ","Tình cảm & Kỹ năng xã hội","Thẩm mỹ"];
+const BASE_SUBJECTS = ["Tâm lý học trẻ em","Giáo dục học mầm non","Phương pháp tạo hình","Âm nhạc","Dinh dưỡng trẻ em","Phát triển ngôn ngữ"];
+const TYPE_ICON = {giaoan:"📒",tailieu:"📚",video:"🎬",trochoi:"🎮",monhoc:"🗂",thamkhao:"🔗"};
+const THUMB_BG = ["#FFE1E8","#DCEEFF","#D9F6EA","#FFF1CC"];
+const USE_SHEET = !(!SCRIPT_URL || SCRIPT_URL.includes("DÁN_LINK"));
+const S = BASE_SUBJECTS;
+
+function mk(type,title,meta,desc,content,url,field){return {id:"s_"+type+"_"+Math.random().toString(36).slice(2,8),type,title,age:meta.age||"",field:field||"",subject:meta.subject||"",desc,content:content||"",url:url||"",date:"2026-11-20",author:"MinTou"}}
+function ref(subject,title,url,note){return mk("thamkhao",title,{subject},note,"",url)}
+const SAMPLES = [
+ mk("giaoan","Bé tập đi qua cầu thăng bằng",{age:AGES[1]},"Hoạt động vận động giúp bé giữ thăng bằng và tự tin.","HOẠT ĐỘNG VẬN ĐỘNG\nĐề tài: Đi trên cầu thăng bằng\nĐộ tuổi: Mẫu giáo bé 3-4 tuổi\n\nI. Mục đích – yêu cầu\n- Trẻ biết đi thăng bằng trên ghế thể dục, mắt nhìn phía trước.\n- Phát triển cơ chân, rèn sự khéo léo.\n- Trẻ hứng thú, chờ đến lượt.\n\nII. Chuẩn bị\n- 2 ghế thể dục, nhạc nhẹ, sân tập sạch sẽ.\n\nIII. Tiến hành\n1. Khởi động: đi các kiểu chân theo nhạc.\n2. Trọng động: bài tập phát triển chung, sau đó vận động cơ bản.\n3. Hồi tĩnh: đi nhẹ nhàng, hít thở sâu.","","Thể chất"),
+ mk("giaoan","Khám phá các loài hoa",{age:AGES[2]},"Trẻ nhận biết màu sắc, tên và ích lợi của một số loài hoa.","HOẠT ĐỘNG KHÁM PHÁ\nĐề tài: Các loài hoa quanh bé\n\nI. Mục đích\n- Trẻ gọi tên 3-4 loài hoa quen thuộc, nhận biết màu sắc, hương thơm.\n- Biết yêu quý, chăm sóc hoa.\n\nII. Chuẩn bị\n- Hoa thật (hồng, cúc, hướng dương), tranh ảnh, giỏ.\n\nIII. Tiến hành\n1. Gây hứng thú bằng câu đố về hoa.\n2. Quan sát, đàm thoại.\n3. Trò chơi: Chọn hoa theo màu.","","Nhận thức"),
+ mk("giaoan","Thơ: Cây dây leo",{age:AGES[3]},"Dạy trẻ đọc thơ diễn cảm, hiểu nội dung bài thơ.","HOẠT ĐỘNG LÀM QUEN VĂN HỌC\nĐề tài: Thơ \"Cây dây leo\"\n\nI. Mục đích\n- Trẻ thuộc thơ, đọc diễn cảm.\n- Hiểu nội dung, phát triển vốn từ.\n\nII. Tiến hành\n1. Cô đọc mẫu 2 lần (kết hợp tranh minh họa).\n2. Giảng giải, trích dẫn.\n3. Trẻ đọc theo tổ, nhóm, cá nhân.","","Ngôn ngữ"),
+ mk("giaoan","Bé biết nói lời cảm ơn",{age:AGES[1]},"Giáo dục lễ phép, kỹ năng giao tiếp qua tình huống gần gũi.","HOẠT ĐỘNG GIÁO DỤC KỸ NĂNG SỐNG\nĐề tài: Lời cảm ơn\n\nI. Mục đích\n- Trẻ biết nói \"cảm ơn\" khi được giúp đỡ.\n- Rèn thái độ lễ phép.\n\nII. Tiến hành\n1. Xem tình huống rối.\n2. Đàm thoại.\n3. Chơi đóng vai: Cửa hàng bánh.","","Tình cảm & Kỹ năng xã hội"),
+ mk("giaoan","Tô màu bức tranh mùa xuân",{age:AGES[2]},"Trẻ tô màu, phối màu tươi sáng cho bức tranh mùa xuân.","HOẠT ĐỘNG TẠO HÌNH\nĐề tài: Tô màu tranh mùa xuân\n\nI. Mục đích\n- Trẻ biết cầm bút, tô không lem ra ngoài.\n- Cảm nhận vẻ đẹp màu sắc.\n\nII. Chuẩn bị\n- Tranh đã vẽ nét, sáp màu, nhạc nhẹ.","","Thẩm mỹ"),
+ mk("giaoan","Bé chơi với bóng",{age:AGES[0]},"Hoạt động vận động nhẹ nhàng cho trẻ nhà trẻ.","HOẠT ĐỘNG VẬN ĐỘNG\nĐề tài: Bé chơi với bóng\n\nI. Mục đích\n- Trẻ biết lăn, tung, đón bóng cùng cô.\n- Phát triển vận động thô.\n\nII. Tiến hành\n1. Khởi động theo bài \"Quả bóng tròn\".\n2. Trẻ lăn bóng cho cô.\n3. Chơi: Bóng ơi về đích.","","Thể chất"),
+
+ mk("tailieu","Đặc điểm tâm lý trẻ 3-6 tuổi",{subject:S[0]},"Tóm tắt đặc điểm nhận thức, cảm xúc, nhân cách của trẻ mẫu giáo.","TÂM LÝ HỌC TRẺ EM\nChương 3: Đặc điểm phát triển tâm lý trẻ 3-6 tuổi\n\n1. Hoạt động chủ đạo: vui chơi (trò chơi đóng vai theo chủ đề).\n2. Nhận thức: tư duy trực quan hành động và trực quan hình tượng.\n3. Tình cảm: dễ xúc động, dễ thay đổi, bắt chước người lớn.\n4. Nhân cách: hình thành ý thức bản thân, tự lập.\n\nCâu hỏi ôn tập: Vì sao trò chơi đóng vai quan trọng với trẻ mẫu giáo?"),
+ mk("tailieu","Các phương pháp giáo dục mầm non",{subject:S[1]},"Hệ thống các phương pháp: trực quan, dùng lời, thực hành, trò chơi.","GIÁO DỤC HỌC MẦM NON\nChủ đề: Phương pháp giáo dục\n\n1. Nhóm phương pháp trực quan – minh họa.\n2. Nhóm phương pháp dùng lời nói.\n3. Nhóm phương pháp thực hành, trải nghiệm.\n4. Nhóm phương pháp trò chơi.\n5. Nhóm phương pháp đánh giá, nêu gương, khen thưởng."),
+ mk("tailieu","Kỹ thuật xé dán, vẽ màu nước",{subject:S[2]},"Hướng dẫn kỹ thuật tạo hình cơ bản cho giáo viên mầm non.","PHƯƠNG PHÁP TẠO HÌNH\nBài: Kỹ thuật xé dán và màu nước\n\n1. Xé dán: xé thẳng, xé cong, xé vụn; dán theo bố cục.\n2. Màu nước: pha màu, loang màu ướt trên ướt.\n3. Lưu ý an toàn: keo dán, vật liệu không độc hại."),
+ mk("tailieu","Bài hát thiếu nhi & cách dạy hát",{subject:S[3]},"Quy trình dạy hát, vận động theo nhạc cho trẻ mầm non.","ÂM NHẠC\nQuy trình dạy hát:\n1. Giới thiệu bài hát.\n2. Cô hát mẫu, giảng nội dung.\n3. Dạy trẻ hát từng câu.\n4. Hát luyện tập (cả lớp, tổ, nhóm, cá nhân).\n5. Kết hợp gõ đệm, vận động minh họa."),
+ mk("tailieu","Nhu cầu dinh dưỡng của trẻ",{subject:S[4]},"Năng lượng, 4 nhóm chất dinh dưỡng và xây dựng thực đơn.","DINH DƯỠNG TRẺ EM\n1. Bốn nhóm chất: đạm, béo, đường bột, vitamin & khoáng chất.\n2. Nguyên tắc xây dựng khẩu phần: đủ chất, cân đối, đa dạng.\n3. Chia bữa: 2 bữa chính, 1 bữa phụ tại trường.\n4. Vệ sinh an toàn thực phẩm."),
+ mk("tailieu","Phát triển lời nói cho trẻ mầm non",{subject:S[5]},"Nội dung, biện pháp phát triển vốn từ và kỹ năng nghe – nói.","PHÁT TRIỂN NGÔN NGỮ\n1. Phát triển vốn từ.\n2. Dạy trẻ nói đúng ngữ pháp.\n3. Phát triển lời nói mạch lạc: kể chuyện, đàm thoại.\n4. Chuẩn bị cho trẻ làm quen chữ viết."),
+
+ mk("video","Thực hành kể chuyện cho trẻ mầm non",{subject:S[5]},"Video thực hành sư phạm: kể chuyện bằng rối tay.","","https://www.youtube.com/results?search_query=k%E1%BB%83+chuy%E1%BB%87n+cho+tr%E1%BA%BB+m%E1%BA%A7m+non"),
+ mk("video","Dạy trẻ hát và vận động theo nhạc",{subject:S[3]},"Thực hành tiết âm nhạc cho lớp mẫu giáo nhỡ.","","https://www.youtube.com/results?search_query=d%E1%BA%A1y+tr%E1%BA%BB+h%C3%A1t+m%E1%BA%A7m+non"),
+ mk("video","Bài giảng: Tâm lý học trẻ em",{subject:S[0]},"Bài giảng tổng quan về tâm lý lứa tuổi mầm non.","","https://www.youtube.com/results?search_query=t%C3%A2m+l%C3%BD+h%E1%BB%8Dc+tr%E1%BA%BB+em"),
+ mk("video","Làm đồ dùng đồ chơi từ vật liệu tái chế",{subject:S[2]},"Hướng dẫn làm đồ chơi từ chai nhựa, hộp giấy.","","https://www.youtube.com/results?search_query=l%C3%A0m+%C4%91%E1%BB%93+ch%C6%A1i+t%C3%A1i+ch%E1%BA%BF+m%E1%BA%A7m+non"),
+ mk("video","Thực đơn dinh dưỡng cho bé",{subject:S[4]},"Gợi ý thực đơn cân đối cho trẻ 3-5 tuổi.","","https://www.youtube.com/results?search_query=th%E1%BB%B1c+%C4%91%C6%A1n+dinh+d%C6%B0%E1%BB%A1ng+tr%E1%BA%BB+m%E1%BA%A7m+non"),
+ mk("video","Tổ chức hoạt động góc ở lớp mẫu giáo",{subject:S[1]},"Cách bố trí và tổ chức các góc chơi.","","https://www.youtube.com/results?search_query=ho%E1%BA%A1t+%C4%91%E1%BB%99ng+g%C3%B3c+m%E1%BA%A7m+non"),
+
+ mk("trochoi","Đoán tiếng kêu con vật",{age:AGES[1]},"Luật chơi: Nghe tiếng kêu, trẻ đoán tên con vật rồi bấm vào hình đúng. Mỗi lượt 1 trẻ, cô khen ngợi khi trả lời đúng.","","https://wordwall.net/vi"),
+ mk("trochoi","Tìm bóng của bé",{age:AGES[0]},"Luật chơi: Kéo hình con vật về đúng chiếc bóng của nó. Chơi cùng cô trên màn hình tivi.","","https://www.canva.com/"),
+ mk("trochoi","Ai nhanh mắt hơn",{age:AGES[2]},"Luật chơi: Tìm điểm khác nhau giữa hai bức tranh trong thời gian quy định. Chia 2 đội thi đua.","","https://wordwall.net/vi"),
+ mk("trochoi","Bé tập đếm",{age:AGES[3]},"Luật chơi: Đếm số lượng đồ vật trên màn hình và chọn chữ số đúng. Có thể chơi theo nhóm.","","https://www.canva.com/"),
+ mk("trochoi","Bé nhận biết màu sắc",{age:AGES[0]},"Luật chơi: Chọn quả bóng có màu cô nói. Trò chơi nhẹ nhàng cho trẻ nhỏ.","","https://wordwall.net/vi"),
+ mk("trochoi","Ghép hình con vật",{age:AGES[2]},"Luật chơi: Kéo thả các mảnh ghép để hoàn thành hình con vật. Chơi cá nhân hoặc theo cặp.","","https://www.canva.com/"),
+
+ ref(S[0],"Cổng thông tin Bộ Giáo dục và Đào tạo","https://moet.gov.vn/","Văn bản, chương trình giáo dục mầm non chính thức."),
+ ref(S[0],"Trường Đại học Đồng Tháp","https://www.dthu.edu.vn/","Trang chủ nhà trường, thông tin học phần."),
+ ref(S[1],"Cổng thông tin Bộ Giáo dục và Đào tạo","https://moet.gov.vn/","Chương trình Giáo dục mầm non."),
+ ref(S[2],"Tìm ý tưởng tạo hình trên YouTube","https://www.youtube.com/results?search_query=t%E1%BA%A1o+h%C3%ACnh+m%E1%BA%A7m+non","Video hướng dẫn thủ công, xé dán, vẽ."),
+ ref(S[3],"Tìm bài hát thiếu nhi trên YouTube","https://www.youtube.com/results?search_query=b%C3%A0i+h%C3%A1t+thi%E1%BA%BFu+nhi+m%E1%BA%A7m+non","Nguồn bài hát, nhạc vận động cho trẻ."),
+ ref(S[4],"Viện Dinh dưỡng Quốc gia","https://viendinhduong.vn/","Khuyến nghị dinh dưỡng cho trẻ em.")
+];
+
+let items=[];
+let state={age:"Tất cả",field:"Tất cả",subj:"Tất cả",vsubj:"Tất cả",tage:"Tất cả",q:""};
+let editingId=null;
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(String(u||"").trim())?String(u).trim():"#";
+const isAdmin=()=>sessionStorage.getItem("mt_admin")==="1";
+const isLogged=()=>!!LS.get("mt_session",null);
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2800)}
+function allSubjects(){const extra=items.filter(i=>i.type==="monhoc").map(i=>i.title);return [...new Set([...BASE_SUBJECTS,...extra])]}
+
+/* ---------- Dữ liệu ---------- */
+function persist(){if(!USE_SHEET&&!LS.set("mt_items",items))toast("Bộ nhớ trình duyệt đầy, thay đổi có thể không được lưu.")}
+function sheetPost(obj){if(!USE_SHEET)return Promise.resolve();return fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(obj)})}
+async function loadData(){
+ if(USE_SHEET){
+  try{
+   const r=await fetch(SCRIPT_URL);const d=await r.json();
+   const arr=Array.isArray(d)?d:(d.data||[]);
+   items=arr.map(x=>({id:String(x.id||Math.random()),type:x.type||x.loai||"giaoan",title:x.title||x.tieude||"",age:x.age||x.dotuoi||"",field:x.field||x.linhvuc||"",subject:x.subject||x.monhoc||"",desc:x.desc||x.mota||"",content:x.content||x.noidung||"",url:x.url||x.link||"",date:x.date||"",author:x.author||"MinTou"}));
+   if(!items.length)items=[...SAMPLES];
+  }catch(e){items=[...SAMPLES];toast("Không tải được Google Sheets, đang dùng dữ liệu mẫu.")}
+ } else {
+  const saved=LS.get("mt_items",null);
+  items=saved||[...LS.get("mt_posts",[]),...SAMPLES];
+ }
+ renderAll();
+}
+
+/* ---------- Bộ lọc ---------- */
+function chips(el,list,key,cls){
+ el.innerHTML=["Tất cả",...list].map(v=>`<button type="button" class="chip ${cls||""} ${state[key]===v?"on":""}" data-k="${key}" data-v="${esc(v)}">${esc(v)}</button>`).join(" ");
+}
+document.addEventListener("click",e=>{
+ const c=e.target.closest(".chip[data-k]");
+ if(c){state[c.dataset.k]=c.dataset.v;renderAll();return}
+ if(e.target.closest(".reset")){state={age:"Tất cả",field:"Tất cả",subj:"Tất cả",vsubj:"Tất cả",tage:"Tất cả",q:""};$$(".q").forEach(i=>i.value="");renderAll()}
+});
+$$(".q").forEach(i=>i.addEventListener("input",()=>{state.q=i.value.trim().toLowerCase();$$(".q").forEach(o=>{if(o!==i)o.value=i.value});renderAll()}));
+const qMatch=it=>!state.q||[it.title,it.desc,it.content,it.subject,it.age,it.field].join(" ").toLowerCase().includes(state.q);
+
+/* ---------- Hiển thị ---------- */
+function adminBtns(it){return isAdmin()?`<button class="btn btn-cream" data-edit="${esc(it.id)}">✏️ Sửa</button><button class="btn btn-red" data-del="${esc(it.id)}">🗑 Xóa</button>`:""}
+function ytId(u){const m=String(u||"").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:""}
+function card(it,i){
+ const bg=THUMB_BG[i%4];let thumb;
+ if(it.type==="video"){
+  const id=ytId(it.url);
+  thumb=`<div class="thumb" style="background-color:${bg};${id?`background-image:url('https://img.youtube.com/vi/${id}/hqdefault.jpg')`:""}"><div class="play">▶</div></div>`;
+ } else thumb=`<div class="thumb" style="background:${bg}">${TYPE_ICON[it.type]}<span class="deco" style="right:12px;top:8px;font-size:1.2rem">⭐</span></div>`;
+ const tags=[];
+ if(it.age)tags.push(`<span class="tag p">${esc(it.age)}</span>`);
+ if(it.field)tags.push(`<span class="tag">${esc(it.field)}</span>`);
+ if(it.subject)tags.push(`<span class="tag b">${esc(it.subject)}</span>`);
+ let actions=`<button class="btn btn-blue" data-view="${esc(it.id)}">👀 Xem chi tiết</button>`;
+ if(it.type==="giaoan"||it.type==="tailieu")actions+=`<button class="btn btn-pink ${isLogged()?"":"locked"}" data-dl="${esc(it.id)}">${isLogged()?"⬇ Tải file Word (.doc)":"🔒 Đăng nhập để tải"}</button>`;
+ if(it.type==="trochoi")actions+=`<button class="btn btn-mint" data-play="${esc(it.id)}">⛶ Chơi toàn màn hình</button>`;
+ if(it.type==="video")actions+=`<a class="btn btn-mint" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">▶ Mở YouTube</a>`;
+ actions+=adminBtns(it);
+ return `<article class="card">${thumb}<div class="card-body"><div class="tags">${tags.join("")}</div><h3>${esc(it.title)}</h3><p class="desc">${esc(it.desc)}</p><div class="card-actions">${actions}</div></div></article>`;
+}
+function fill(type,list){
+ $("#g-"+type).innerHTML=list.length?list.map(card).join(""):`<div class="empty">🌱 Chưa có bài nào phù hợp bộ lọc.</div>`;
+}
+function renderRefs(){
+ const subs=allSubjects().filter(s=>state.subj==="Tất cả"||s===state.subj);
+ const refs=items.filter(i=>i.type==="thamkhao");
+ $("#refs").innerHTML=subs.map(s=>{
+  const list=refs.filter(r=>r.subject===s&&qMatch(r));
+  const subjItem=items.find(i=>i.type==="monhoc"&&i.title===s);
+  const tools=isAdmin()?`<span><button class="btn btn-mint" style="padding:5px 12px;font-size:.8rem" data-addref="${esc(s)}">＋ Tài liệu</button> ${subjItem?`<button class="btn btn-red" style="padding:5px 12px;font-size:.8rem" data-del="${esc(subjItem.id)}">🗑 Môn</button>`:""}</span>`:"";
+  const body=list.length?list.map(r=>`<div class="ref"><div><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">🔗 ${esc(r.title)}</a>${r.desc?`<small>${esc(r.desc)}</small>`:""}</div>${isAdmin()?`<span><button class="btn btn-cream" data-edit="${esc(r.id)}">✏️</button> <button class="btn btn-red" data-del="${esc(r.id)}">🗑</button></span>`:""}</div>`).join(""):`<div class="hint">Chưa có tài liệu tham khảo cho môn này.</div>`;
+  return `<details class="subj" ${state.subj!=="Tất cả"?"open":""}><summary><span>📘 ${esc(s)} (${list.length})</span>${tools}</summary><div class="refs">${body}</div></details>`;
+ }).join("")||`<div class="empty">Chưa có môn học.</div>`;
+}
+function refreshSubjSelects(){
+ const subs=allSubjects();
+ const cur=$("#aSubj").value;
+ $("#aSubj").innerHTML=subs.map(v=>`<option>${esc(v)}</option>`).join("");
+ if(subs.includes(cur))$("#aSubj").value=cur;
+}
+function renderAll(){
+ const subs=allSubjects();
+ chips($("#fAge"),AGES,"age");chips($("#fField"),FIELDS,"field","f");
+ chips($("#fSubj"),subs,"subj");chips($("#fVSubj"),subs,"vsubj");chips($("#fTAge"),AGES,"tage");
+ const by=t=>items.filter(i=>i.type===t);
+ $("#cntGA").textContent=by("giaoan").length;
+ $("#cntTL").textContent=by("tailieu").length;
+ fill("giaoan",by("giaoan").filter(i=>(state.age==="Tất cả"||i.age===state.age)&&(state.field==="Tất cả"||i.field===state.field)&&qMatch(i)));
+ fill("tailieu",by("tailieu").filter(i=>(state.subj==="Tất cả"||i.subject===state.subj)&&qMatch(i)));
+ fill("video",by("video").filter(i=>(state.vsubj==="Tất cả"||i.subject===state.vsubj)&&qMatch(i)));
+ fill("trochoi",by("trochoi").filter(i=>(state.tage==="Tất cả"||i.age===state.tage)&&qMatch(i)));
+ renderRefs();refreshSubjSelects();
+ $("#adminBar").classList.toggle("hidden",!isAdmin());
+ $("#adminOpen").textContent=isAdmin()?"🔧 Đang ở chế độ quản lý":"🔧 Dành cho người quản lý";
+}
+
+/* ---------- Tab ---------- */
+function goTab(t){
+ $$(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));
+ $$(".panel").forEach(p=>p.classList.toggle("active",p.id==="p-"+t));
+ $("#tabs").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$$(".tab").forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
+$$(".stat").forEach(b=>b.onclick=()=>goTab(b.dataset.go));
+
+/* ---------- Modal ---------- */
+function open(id){$(id).classList.add("open")}
+function closeAll(){$$(".modal").forEach(m=>m.classList.remove("open"))}
+$$("[data-close]").forEach(b=>b.onclick=closeAll);
+$$(".modal").forEach(m=>m.addEventListener("mousedown",e=>{if(e.target===m)closeAll()}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAll();closeGame()}});
+
+/* ---------- Xem chi tiết / tải ---------- */
+function viewItem(id){
+ const it=items.find(x=>x.id===id);if(!it)return;
+ $("#vTitle").textContent=TYPE_ICON[it.type]+" "+it.title;
+ $("#vTags").innerHTML=[it.age&&`<span class="tag p">${esc(it.age)}</span>`,it.field&&`<span class="tag">${esc(it.field)}</span>`,it.subject&&`<span class="tag b">${esc(it.subject)}</span>`].filter(Boolean).join("");
+ $("#vDesc").textContent=it.type==="trochoi"?"":it.desc;
+ let body="",act="";
+ if(it.type==="giaoan"||it.type==="tailieu"){
+  body=`<div class="reader">${esc(it.content||"(Chưa có nội dung)")}</div>`;
+  act=`<button class="btn btn-pink ${isLogged()?"":"locked"}" data-dl="${esc(it.id)}">${isLogged()?"⬇ Tải file Word (.doc)":"🔒 Đăng nhập để tải file Word"}</button>`;
+ } else if(it.type==="video"){
+  const y=ytId(it.url);
+  body=y?`<div class="embed"><iframe src="https://www.youtube.com/embed/${y}" allowfullscreen loading="lazy"></iframe></div>`:`<div class="reader">Video này chưa có link nhúng trực tiếp. Hãy bấm nút bên dưới để mở trên YouTube.</div>`;
+  act=`<a class="btn btn-mint" style="text-decoration:none" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">▶ Mở trên YouTube</a>`;
+ } else if(it.type==="trochoi"){
+  body=`<div class="reader"><b>📋 Luật chơi:</b>\n${esc(it.desc)}\n\n<b>👶 Độ tuổi:</b> ${esc(it.age)}</div>`;
+  act=`<button class="btn btn-mint" data-play="${esc(it.id)}">⛶ Chơi toàn màn hình</button>`;
+ }
+ $("#vBody").innerHTML=body;$("#vActions").innerHTML=act;open("#mView");
+}
+function downloadDoc(id){
+ if(!isLogged()){toast("Vui lòng đăng nhập để tải file nhé!");openAuth();return}
+ const it=items.find(x=>x.id===id);if(!it)return;
+ const paras=String(it.content||"").split(/\n/).map(l=>l.trim()?`<p style="margin:0 0 6pt">${esc(l)}</p>`:`<p>&nbsp;</p>`).join("");
+ const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(it.title)}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>body{font-family:'Times New Roman',serif;font-size:14pt;line-height:1.5}h1{font-size:18pt;text-align:center;color:#c2476a}.m{color:#555;font-size:11pt;text-align:center}</style></head><body><h1>${esc(it.title)}</h1><p class="m">${esc([it.age,it.field,it.subject].filter(Boolean).join(" • "))}</p><hr>${paras}<hr><p class="m">Góc nhỏ của MinTou – SPMN, ĐH Đồng Tháp</p></body></html>`;
+ const blob=new Blob(["\ufeff",html],{type:"application/msword;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download=(it.title.replace(/[\\/:*?"<>|]+/g,"").trim()||"tai-lieu")+".doc";
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ toast("Đã tải file Word xuống máy 🎉");
+}
+document.addEventListener("click",e=>{
+ let b;
+ if(b=e.target.closest("[data-view]"))return viewItem(b.dataset.view);
+ if(b=e.target.closest("[data-dl]"))return downloadDoc(b.dataset.dl);
+ if(b=e.target.closest("[data-play]"))return playGame(b.dataset.play);
+ if(b=e.target.closest("[data-edit]")){e.preventDefault();return openForm(b.dataset.edit)}
+ if(b=e.target.closest("[data-del]")){e.preventDefault();return delItem(b.dataset.del)}
+ if(b=e.target.closest("[data-addref]")){e.preventDefault();return openForm(null,"thamkhao",b.dataset.addref)}
+});
+
+/* ---------- Trò chơi toàn màn hình ---------- */
+let gameUrl="";
+function playGame(id){
+ const it=items.find(x=>x.id===id);if(!it||!it.url){toast("Trò chơi chưa có link");return}
+ closeAll();gameUrl=safeUrl(it.url);
+ $("#gTitle").textContent="🎮 "+it.title;$("#gFrame").src=gameUrl;
+ const g=$("#gameFull");g.classList.add("open");
+ if(g.requestFullscreen)g.requestFullscreen().catch(()=>{});
+}
+function closeGame(){
+ const g=$("#gameFull");if(!g.classList.contains("open"))return;
+ g.classList.remove("open");$("#gFrame").src="about:blank";
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+}
+$("#gClose").onclick=closeGame;
+$("#gNew").onclick=()=>window.open(gameUrl,"_blank","noopener");
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)$("#gameFull").classList.remove("open")});
+
+/* ---------- Đăng nhập người dùng ---------- */
+let mode="login";
+async function hash(s){
+ try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("mintou:"+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+ catch(e){return btoa(unescape(encodeURIComponent("mintou:"+s)))}
+}
+function setMode(m){
+ mode=m;$("#wName").classList.toggle("hidden",m==="login");
+ $("#authSubmit").textContent=m==="login"?"Đăng nhập":"Đăng ký";
+ $("#tLogin").className="btn "+(m==="login"?"btn-blue":"btn-cream");
+ $("#tReg").className="btn "+(m==="reg"?"btn-blue":"btn-cream");
+ $("#authMsg").textContent="";
+}
+function openAuth(){
+ if(isLogged()){if(confirm("Bạn muốn đăng xuất?")){LS.set("mt_session",null);refreshAuth();renderAll();toast("Đã đăng xuất")}return}
+ setMode("login");open("#mAuth");
+}
+function refreshAuth(){
+ const s=LS.get("mt_session",null);
+ $("#userChip").classList.toggle("hidden",!s);
+ if(s)$("#userChip").textContent="👋 "+s.name;
+ $("#authBtn").textContent=s?"Đăng xuất":"Đăng nhập / Đăng ký";
+}
+$("#authBtn").onclick=openAuth;
+$("#tLogin").onclick=()=>setMode("login");
+$("#tReg").onclick=()=>setMode("reg");
+$("#authForm").onsubmit=async e=>{
+ e.preventDefault();
+ const user=$("#uUser").value.trim().toLowerCase(),pass=$("#uPass").value,msg=$("#authMsg");
+ const users=LS.get("mt_users",{});const h=await hash(pass);
+ if(mode==="reg"){
+  if(users[user]){msg.className="msg err";msg.textContent="Tên đăng nhập đã tồn tại.";return}
+  const name=$("#uName").value.trim()||user;
+  users[user]={name,h};LS.set("mt_users",users);LS.set("mt_session",{user,name});
+ } else {
+  if(!users[user]||users[user].h!==h){msg.className="msg err";msg.textContent="Sai tên đăng nhập hoặc mật khẩu.";return}
+  LS.set("mt_session",{user,name:users[user].name});
+ }
+ $("#authForm").reset();closeAll();refreshAuth();renderAll();toast("Chào mừng bạn đến với Góc nhỏ của MinTou 🌸");
+};
+
+/* ---------- Chế độ quản lý ---------- */
+$("#adminOpen").onclick=()=>{
+ if(isAdmin()){window.scrollTo({top:0,behavior:"smooth"});return}
+ $("#adminMsg").textContent="";$("#adminPass").value="";open("#mAdmin");
+};
+$("#adminForm").onsubmit=e=>{
+ e.preventDefault();
+ if($("#adminPass").value===ADMIN_PASSWORD){
+  sessionStorage.setItem("mt_admin","1");closeAll();renderAll();toast("Đã vào chế độ quản lý 🛠");window.scrollTo({top:0,behavior:"smooth"});
+ } else {$("#adminMsg").className="msg err";$("#adminMsg").textContent="Sai mật khẩu quản lý."}
+};
+$("#adminOut").onclick=()=>{sessionStorage.removeItem("mt_admin");renderAll();toast("Đã thoát chế độ quản lý")};
+$("#addBtn").onclick=()=>openForm(null,"giaoan");
+$("#addSubjBtn").onclick=()=>openForm(null,"monhoc");
+$("#addRefBtn").onclick=()=>openForm(null,"thamkhao");
+
+/* ---------- Form thêm / sửa ---------- */
+function fillSel(el,list){el.innerHTML=list.map(v=>`<option>${esc(v)}</option>`).join("")}
+fillSel($("#aAge"),AGES);fillSel($("#aField"),FIELDS);
+function syncForm(){
+ const t=$("#aType").value;
+ $("#wAge").classList.toggle("hidden",!(t==="giaoan"||t==="trochoi"));
+ $("#wField").classList.toggle("hidden",t!=="giaoan");
+ $("#wSubj").classList.toggle("hidden",!(t==="tailieu"||t==="video"||t==="thamkhao"));
+ $("#wContent").classList.toggle("hidden",!(t==="giaoan"||t==="tailieu"));
+ $("#wFile").classList.toggle("hidden",!(t==="giaoan"||t==="tailieu"));
+ $("#wUrl").classList.toggle("hidden",!(t==="video"||t==="trochoi"||t==="thamkhao"));
+ $("#lTitle").textContent=t==="monhoc"?"Tên môn học":t==="thamkhao"?"Tên tài liệu / trang web":"Tiêu đề";
+ $("#lDesc").textContent=t==="trochoi"?"Hướng dẫn luật chơi":t==="thamkhao"?"Ghi chú về tài liệu":"Mô tả ngắn";
+ $("#lUrl").textContent=t==="video"?"Link YouTube":t==="thamkhao"?"Đường liên kết (website, Google Drive, PDF...)":"Link trò chơi (Canva, Wordwall, PowerPoint...)";
+ $("#hUrl").textContent=t==="video"?"Dán link dạng youtube.com/watch?v=... hoặc youtu.be/...":"Phải bắt đầu bằng http:// hoặc https://";
+}
+$("#aType").onchange=syncForm;
+function openForm(id,type,subject){
+ if(!isAdmin()){toast("Chỉ người quản lý mới chỉnh sửa được.");return}
+ $("#addForm").reset();$("#addMsg").textContent="";$("#fileMsg").textContent="";
+ editingId=id;refreshSubjSelects();
+ if(id){
+  const it=items.find(x=>x.id===id);if(!it)return;
+  $("#addHead").textContent="✏️ Sửa bài";
+  $("#aType").value=it.type;$("#aType").disabled=true;
+  $("#aTitle").value=it.title;$("#aDesc").value=it.desc;$("#aContent").value=it.content;$("#aUrl").value=it.url;
+  if(it.age)$("#aAge").value=it.age;if(it.field)$("#aField").value=it.field;if(it.subject)$("#aSubj").value=it.subject;
+ } else {
+  $("#addHead").textContent="✏️ Thêm mới";
+  $("#aType").disabled=false;$("#aType").value=type||"giaoan";
+  if(subject)$("#aSubj").value=subject;
+ }
+ syncForm();open("#mAdd");
+}
+$("#addForm").onsubmit=async e=>{
+ e.preventDefault();
+ const t=$("#aType").value,msg=$("#addMsg");
+ const it={id:editingId||"u_"+Date.now(),type:t,title:$("#aTitle").value.trim(),age:(t==="giaoan"||t==="trochoi")?$("#aAge").value:"",field:t==="giaoan"?$("#aField").value:"",subject:(t==="tailieu"||t==="video"||t==="thamkhao")?$("#aSubj").value:"",desc:$("#aDesc").value.trim(),content:(t==="giaoan"||t==="tailieu")?$("#aContent").value:"",url:(t==="video"||t==="trochoi"||t==="thamkhao")?$("#aUrl").value.trim():"",date:new Date().toISOString().slice(0,10),author:"MinTou"};
+ if((t==="video"||t==="trochoi"||t==="thamkhao")&&!/^https?:\/\//i.test(it.url)){msg.className="msg err";msg.textContent="Vui lòng dán đường link bắt đầu bằng http:// hoặc https://";return}
+ if(t==="monhoc"&&allSubjects().includes(it.title)&&!editingId){msg.className="msg err";msg.textContent="Môn học này đã tồn tại.";return}
+ try{await sheetPost({action:editingId?"update":"add",...it})}catch(err){msg.className="msg err";msg.textContent="Không gửi được lên Google Sheets.";return}
+ if(editingId){const i=items.findIndex(x=>x.id===editingId);const old=items[i];
+  if(old.type==="monhoc"&&old.title!==it.title)items.forEach(x=>{if(x.subject===old.title)x.subject=it.title});
+  items[i]=it}
+ else items.unshift(it);
+ persist();closeAll();renderAll();
+ toast(editingId?"Đã cập nhật ✅":"Đã lưu 🌟");
+ if(t==="thamkhao"||t==="monhoc"){goTab("tailieu")}else goTab(t);
+ editingId=null;
+};
+async function delItem(id){
+ if(!isAdmin())return;
+ const it=items.find(x=>x.id===id);if(!it)return;
+ const extra=it.type==="monhoc"?"\nCác tài liệu tham khảo của môn này vẫn được giữ lại.":"";
+ if(!confirm("Xóa \""+it.title+"\"?"+extra))return;
+ try{await sheetPost({action:"delete",id})}catch(e){toast("Không gửi được lệnh xóa lên Google Sheets.");return}
+ items=items.filter(x=>x.id!==id);persist();renderAll();toast("Đã xóa 🗑");
+}
+
+/* ---------- Upload file Word ---------- */
+function htmlToText(h){
+ const t=h.replace(/<style[\s\S]*?<\/style>/gi,"").replace(/<head[\s\S]*?<\/head>/gi,"").replace(/<!--[\s\S]*?-->/g,"").replace(/<\/(p|div|h\d|li|tr)>|<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"");
+ const ta=document.createElement("textarea");ta.innerHTML=t;
+ return ta.value.replace(/\n{3,}/g,"\n\n").trim();
+}
+$("#aFile").onchange=async e=>{
+ const f=e.target.files[0],m=$("#fileMsg");if(!f)return;
+ const ext=f.name.split(".").pop().toLowerCase();let text="";
+ try{
+  if(ext==="docx"){
+   if(typeof mammoth==="undefined")throw new Error("Chưa tải được thư viện đọc .docx (cần internet).");
+   text=(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value.trim();
+  } else {
+   const raw=await f.text();
+   if(raw.includes("\u0000")||raw.startsWith("\u00d0\u00cf"))throw new Error("File .doc nhị phân cũ không đọc được. Hãy mở bằng Word và lưu lại thành .docx.");
+   text=/<html|<body|<p[\s>]/i.test(raw)?htmlToText(raw):raw.trim();
+  }
+  if(!text)throw new Error("File không có nội dung văn bản.");
+  $("#aContent").value=text;
+  if(!$("#aTitle").value)$("#aTitle").value=f.name.replace(/\.[^.]+$/,"");
+  m.className="msg ok";m.textContent="✔ Đã đọc "+f.name+" ("+text.length+" ký tự). Bạn có thể chỉnh sửa lại bên dưới.";
+ }catch(err){m.className="msg err";m.textContent=err.message}
+ e.target.value="";
+};
+
+/* ---------- Đổi ảnh đại diện / ảnh bìa ---------- */
+function applyImgs(){
+ const av=LS.get("mt_avatar",null),cv=LS.get("mt_cover",null);
+ if(av){$("#avatar").style.backgroundImage=`url(${av})`;$("#avatar").textContent=""}
+ if(cv)$("#cover").style.backgroundImage=`url(${cv})`;
+}
+function pickImage(btn,input,key,maxW){
+ $(btn).onclick=()=>$(input).click();
+ $(input).onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+   const img=new Image();
+   img.onload=()=>{
+    const s=Math.min(1,maxW/img.width),c=document.createElement("canvas");
+    c.width=img.width*s;c.height=img.height*s;
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    const data=c.toDataURL("image/jpeg",.85);
+    if(!LS.set(key,data))toast("Ảnh quá lớn để lưu, chỉ hiển thị tạm thời.");
+    if(key==="mt_avatar"){$("#avatar").style.backgroundImage=`url(${data})`;$("#avatar").textContent=""}
+    else $("#cover").style.backgroundImage=`url(${data})`;
+   };
+   img.src=r.result;
+  };
+  r.readAsDataURL(f);e.target.value="";
+ };
+}
+pickImage("#avatarCam","#avatarFile","mt_avatar",400);
+pickImage("#coverCam","#coverFile","mt_cover",1600);
+
+applyImgs();refreshAuth();syncForm();loadData();
+</script>
+</body>
+</html>
