@@ -155,6 +155,8 @@ footer .adm{margin-top:12px;background:transparent;color:#a98c4a;font-weight:800
  <button class="btn btn-mint" id="addBtn">＋ Thêm Giáo Án / Tài Liệu</button>
  <button class="btn btn-blue" id="addSubjBtn">＋ Thêm môn học</button>
  <button class="btn btn-pink" id="addRefBtn">＋ Thêm tài liệu tham khảo</button>
+ <button class="btn btn-mint" id="saveCodeBtn">💾 Lưu vào code</button>
+ <input type="file" id="codeFile" accept=".html,.htm" hidden>
  <button class="btn btn-cream" id="adminOut">Thoát quản lý</button>
 </div></div>
 
@@ -369,7 +371,12 @@ const SAMPLES = [
  ref(S[4],"Viện Dinh dưỡng Quốc gia","https://viendinhduong.vn/","Khuyến nghị dinh dưỡng cho trẻ em.")
 ];
 
+/*DATA_START*/
+const SAVED_DATA = null;
+/*DATA_END*/
+
 let items=[];
+let dirty=false;
 let state={age:"Tất cả",field:"Tất cả",subj:"Tất cả",vsubj:"Tất cả",tage:"Tất cả",q:""};
 let editingId=null;
 const $=s=>document.querySelector(s);
@@ -383,7 +390,55 @@ function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");cl
 function allSubjects(){const extra=items.filter(i=>i.type==="monhoc").map(i=>i.title);return [...new Set([...BASE_SUBJECTS,...extra])]}
 
 /* ---------- Dữ liệu ---------- */
-function persist(){if(!USE_SHEET&&!LS.set("mt_items",items))toast("Bộ nhớ trình duyệt đầy, thay đổi có thể không được lưu.")}
+function persist(){function persist(){
+ if(!USE_SHEET){
+  if(!LS.set("mt_items",items))toast("Bộ nhớ trình duyệt đầy, thay đổi có thể không được lưu tạm.");
+  dirty=true;
+ }
+ renderDirty();
+}
+function renderDirty(){
+ const b=$("#saveCodeBtn");if(!b)return;
+ b.textContent=dirty?"💾 Lưu vào code (có thay đổi chưa lưu)":"💾 Lưu vào code";
+ b.className="btn "+(dirty?"btn-red":"btn-mint");
+}
+window.addEventListener("beforeunload",e=>{if(dirty&&isAdmin()){e.preventDefault();e.returnValue=""}});
+
+const MK_S="/*DATA_"+"START*/",MK_E="/*DATA_"+"END*/";
+function buildHtml(src){
+ const a=src.indexOf(MK_S),b=src.indexOf(MK_E);
+ if(a<0||b<0||b<a)throw new Error("File được chọn không phải index.html của dự án (không thấy khối dữ liệu).");
+ const json=JSON.stringify(items,null,1).replace(/</g,"\\u003c");
+ return src.slice(0,a+MK_S.length)+"\nconst SAVED_DATA = "+json+";\n"+src.slice(b);
+}
+async function saveToCode(){
+ if(!isAdmin())return;
+ if(USE_SHEET){toast("Đang dùng Google Sheets: dữ liệu lưu trên Sheets, không ghi vào code.");return}
+ try{
+  if(window.showOpenFilePicker){
+   const [h]=await window.showOpenFilePicker({types:[{description:"index.html",accept:{"text/html":[".html",".htm"]}}]});
+   const src=await (await h.getFile()).text();
+   const out=buildHtml(src);
+   const w=await h.createWritable();await w.write(out);await w.close();
+   localStorage.removeItem("mt_items");dirty=false;renderDirty();
+   toast("Đã ghi dữ liệu vào file code ✅");
+  } else $("#codeFile").click();
+ }catch(err){if(err&&err.name!=="AbortError")toast(err.message||"Không lưu được vào file.")}
+}
+$("#saveCodeBtn").onclick=saveToCode;
+$("#codeFile").onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const out=buildHtml(await f.text());
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([out],{type:"text/html;charset=utf-8"}));
+  a.download="index.html";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  toast("Đã tạo index.html mới. Hãy chép đè lên file cũ trong dự án.");
+ }catch(err){toast(err.message)}
+ e.target.value="";
+};
+}
 function sheetPost(obj){if(!USE_SHEET)return Promise.resolve();return fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(obj)})}
 async function loadData(){
  if(USE_SHEET){
@@ -394,8 +449,9 @@ async function loadData(){
    if(!items.length)items=[...SAMPLES];
   }catch(e){items=[...SAMPLES];toast("Không tải được Google Sheets, đang dùng dữ liệu mẫu.")}
  } else {
-  const saved=LS.get("mt_items",null);
-  items=saved||[...LS.get("mt_posts",[]),...SAMPLES];
+  const draft=LS.get("mt_items",null);
+  dirty=!!draft;
+  items=draft||SAVED_DATA||[...SAMPLES];
  }
  renderAll();
 }
