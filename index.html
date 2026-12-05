@@ -390,7 +390,7 @@ function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");cl
 function allSubjects(){const extra=items.filter(i=>i.type==="monhoc").map(i=>i.title);return [...new Set([...BASE_SUBJECTS,...extra])]}
 
 /* ---------- Dữ liệu ---------- */
-function persist(){function persist(){
+function persist(){
  if(!USE_SHEET){
   if(!LS.set("mt_items",items))toast("Bộ nhớ trình duyệt đầy, thay đổi có thể không được lưu tạm.");
   dirty=true;
